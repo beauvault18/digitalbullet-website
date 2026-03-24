@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Bullet Studios — AI Infrastructure. Intelligent Systems. Assets Built for the Future.</title>
+<meta name="description" content="Digital Bullet Studios Ltd. — registered in Scotland, operating globally. AI strategy and delivery. Asset marketplace. Hardware AI systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   VARIABLES & RESET
+   ═══════════════════════════════════════════ */
+:root {
+  --black: #05080f;
+  --off: #090d16;
+  --panel: #0d1120;
+  --border: #1a2035;
+  --muted: #5a7090;
+  --light: #8faabe;
+  --white: #e8eef5;
+  --cyan: #00d4ff;
+  --violet: #a78bfa;
+  --teal: #00ffcc;
+  --entry: #00ffcc;
+  --core: #00d4ff;
+  --strategic: #a78bfa;
+  --cglow: rgba(0,212,255,0.12);
+  --vglow: rgba(167,139,250,0.10);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(0,212,255,0.25);
+  color: var(--white);
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(5,8,15,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+nav.scrolled {
+  background: rgba(5,8,15,0.98);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo b {
+  font-weight: 800;
+  color: var(--cyan);
+}
+
+.logo span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--cyan);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--cyan);
+}
+
+.nav-links a.active::after,
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-cta {
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  padding: 8px 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  text-decoration: none;
+}
+
+.nav-cta:hover {
+  background: var(--cyan);
+  color: var(--black);
+}
+
+/* Mobile menu toggle */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--cyan);
+  margin: 5px 0;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.menu-toggle.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════ */
+.btn {
+  background: transparent;
+  color: var(--cyan);
+  padding: 14px 32px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--cyan);
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+  background: rgba(0,212,255,0.1);
+  box-shadow: 0 0 20px rgba(0,212,255,0.15);
+}
+
+.btn-a {
+  background: transparent;
+  color: var(--violet);
+  border: 1px solid var(--violet);
+  padding: 14px 32px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.btn-a:hover {
+  background: rgba(167,139,250,0.1);
+  box-shadow: 0 0 20px rgba(167,139,250,0.15);
+}
+
+.btn-g {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 14px 32px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.btn-g:hover {
+  border-color: var(--muted);
+  color: var(--white);
+}
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════════ */
+h1, h2, h3, h4 {
+  font-family: 'Syne', sans-serif;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+h4 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 6px;
+}
+
+p {
+  color: var(--light);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ═══════════════════════════════════════════
+   LAYOUT HELPERS
+   ═══════════════════════════════════════════ */
+.sec {
+  padding: 100px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+  text-transform: uppercase;
+  border: 1px solid rgba(0,212,255,0.3);
+  display: inline-block;
+  padding: 2px 8px;
+  margin-bottom: 16px;
+}
+
+.aline {
+  width: 40px;
+  height: 2px;
+  background: var(--cyan);
+  margin-bottom: 24px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 48px 0;
+}
+
+/* ═══════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Video background */
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-video-wrap video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-40%, -50%);
+  opacity: 0.65;
+  object-fit: cover;
+}
+
+/* Dark gradient overlay so text is legible */
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(5,8,15,0.95) 0%,
+    rgba(5,8,15,0.85) 35%,
+    rgba(5,8,15,0.5) 60%,
+    rgba(5,8,15,0.2) 100%
+  );
+  z-index: 1;
+}
+
+/* Subtle ambient glow */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%);
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero h1 em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--cyan);
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--light);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+  font-weight: 300;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-acts {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.hero-tags {
+  margin-top: 64px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeIn 1s 1.2s forwards;
+}
+
+.hero-tag {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.hero-tag span {
+  color: var(--cyan);
+  margin-right: 8px;
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════ */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes glowRotate {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(30deg);
+  }
+}
+
+/* Scroll-triggered fade-in */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   PILLARS — "What We Do"
+   ═══════════════════════════════════════════ */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 48px;
+}
+
+.pillar {
+  background: var(--off);
+  padding: 40px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.pillar:hover {
+  background: var(--panel);
+}
+
+.pillar::before {
+  content: attr(data-n);
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-family: 'Syne', sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  color: rgba(0,212,255,0.04);
+  line-height: 1;
+}
+
+.ptag {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.pillar-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.pillar-link:hover {
+  opacity: 0.8;
+}
+
+/* ═══════════════════════════════════════════
+   SERVICES — TIER SYSTEM
+   ═══════════════════════════════════════════ */
+.tier-block {
+  margin-bottom: 64px;
+}
+
+.tier-label-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.tier-pill {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  display: inline-block;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.tier-pill.entry {
+  background: rgba(0,255,204,0.12);
+  color: var(--entry);
+  border: 1px solid var(--entry);
+}
+
+.tier-pill.core {
+  background: rgba(0,212,255,0.12);
+  color: var(--core);
+  border: 1px solid var(--core);
+}
+
+.tier-pill.strat {
+  background: rgba(167,139,250,0.12);
+  color: var(--strategic);
+  border: 1px solid var(--strategic);
+}
+
+.tier-desc {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  font-style: italic;
+}
+
+.tier-rule {
+  height: 1px;
+  margin-top: 12px;
+  margin-bottom: 28px;
+}
+
+.tier-rule.entry { background: linear-gradient(to right, var(--entry), transparent); }
+.tier-rule.core  { background: linear-gradient(to right, var(--core), transparent); }
+.tier-rule.strat { background: linear-gradient(to right, var(--strategic), transparent); }
+
+/* Tier nav pills row */
+.tier-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 64px;
+  z-index: 50;
+  background: var(--black);
+  padding: 16px 0;
+}
+
+/* Bucket grids */
+.bucket-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+}
+
+.bucket-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+}
+
+.bucket {
+  background: var(--off);
+  padding: 36px 32px;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.bucket:hover {
+  background: var(--panel);
+}
+
+.bucket::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+.bucket.entry::before  { background: var(--entry); }
+.bucket.core::before   { background: var(--core); }
+.bucket.strat::before  { background: var(--strategic); }
+
+.bnum {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.bname {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  color: var(--white);
+  line-height: 1.15;
+}
+
+.bpitch {
+  font-size: 13px;
+  color: var(--light);
+  line-height: 1.65;
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+
+.blist {
+  list-style: none;
+  margin-top: 16px;
+}
+
+.blist li {
+  color: var(--light);
+  font-size: 12px;
+  font-weight: 300;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+}
+
+.bucket.entry .blist li::before  { content: '→'; color: var(--entry); flex-shrink: 0; }
+.bucket.core .blist li::before   { content: '→'; color: var(--core); flex-shrink: 0; }
+.bucket.strat .blist li::before  { content: '→'; color: var(--strategic); flex-shrink: 0; }
+
+.flavor-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.flavor {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  transition: border-color 0.3s;
+}
+
+.flavor:hover {
+  border-color: rgba(0,212,255,0.3);
+}
+
+.flavor-who {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+  font-weight: 400;
+}
+
+.flavor-who.tech { color: var(--core); }
+.flavor-who.strat { color: var(--strategic); }
+
+.flavor p {
+  font-size: 12px;
+  color: var(--light);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.bcta {
+  margin-top: 24px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.3s;
+}
+
+.bcta:hover {
+  opacity: 0.8;
+}
+
+.bucket.entry .bcta { color: var(--entry); }
+.bucket.core .bcta { color: var(--core); }
+.bucket.strat .bcta { color: var(--strategic); }
+
+/* Proof points */
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.proof-card {
+  background: var(--off);
+  padding: 28px 24px;
+  transition: background 0.3s;
+}
+
+.proof-card:hover {
+  background: var(--panel);
+}
+
+/* CTA bar */
+.cta-bar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 40px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 1px;
+}
+
+/* ═══════════════════════════════════════════
+   ASSETS MARKETPLACE
+   ═══════════════════════════════════════════ */
+.asset-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  transition: all 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  color: var(--teal);
+  border-color: var(--teal);
+}
+
+.agrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.acard {
+  background: var(--panel);
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+.acard:hover {
+  background: var(--off);
+}
+
+.acard:hover .aph {
+  opacity: 0.1;
+  transform: scale(1.1);
+}
+
+.aph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  opacity: 0.05;
+  color: var(--teal);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.atag {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.aname {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.acs {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════
+   AINYA SECTION
+   ═══════════════════════════════════════════ */
+.ainya-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.ainya-h {
+  background: var(--off);
+  border: 1px solid var(--border);
+  padding: 100px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ainya-h::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, var(--vglow) 0%, transparent 65%);
+}
+
+.ainya-logo-wrap {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(167,139,250,0.18), transparent 70%);
+  border: 1px solid rgba(167,139,250,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: pulse 3.5s ease-in-out infinite;
+}
+
+.ainya-logo-wrap img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.ainya-logo-placeholder {
+  font-size: 10px;
+  color: rgba(167,139,250,0.5);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.ah2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 20px;
+  position: relative;
+  line-height: 1.1;
+}
+
+.ah2 span {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--violet);
+}
+
+.asub {
+  font-size: 15px;
+  color: var(--light);
+  max-width: 560px;
+  margin: 0 auto 40px;
+  font-weight: 300;
+  position: relative;
+  line-height: 1.7;
+}
+
+.ainya-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 1px;
+}
+
+.ainya-feature {
+  background: var(--off);
+  padding: 32px 28px;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.ainya-feature:hover {
+  background: var(--panel);
+}
+
+.ainya-feature h4 {
+  color: var(--violet);
+}
+
+/* ═══════════════════════════════════════════
+   WAITLIST / FORMS
+   ═══════════════════════════════════════════ */
+.wform {
+  display: flex;
+  max-width: 440px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.wi {
+  flex: 1;
+  background: var(--black);
+  border: 1px solid var(--border);
+  border-right: none;
+  color: var(--white);
+  padding: 14px 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.wi:focus {
+  border-color: var(--cyan);
+}
+
+.wi::placeholder {
+  color: var(--muted);
+}
+
+.wb {
+  background: var(--violet);
+  color: var(--white);
+  border: none;
+  padding: 14px 24px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+
+.wb:hover {
+  opacity: 0.85;
+}
+
+.wb.teal {
+  background: var(--teal);
+  color: var(--black);
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT / FOUNDERS
+   ═══════════════════════════════════════════ */
+.founders {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  margin-top: 48px;
+}
+
+.founder {
+  background: var(--off);
+  padding: 40px 36px;
+}
+
+.frole {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.fname {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  color: var(--white);
+}
+
+.boilerplate {
+  margin-top: 64px;
+  border-top: 1px solid var(--border);
+  padding-top: 48px;
+}
+
+.cb {
+  background: var(--cglow);
+  border: 1px dashed rgba(0,212,255,0.25);
+  padding: 24px 28px;
+}
+
+blockquote {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--white);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+   ═══════════════════════════════════════════ */
+.cgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.ff {
+  margin-bottom: 16px;
+}
+
+.ff label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.ff input,
+.ff textarea,
+.ff select {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--white);
+  padding: 12px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.3s;
+}
+
+.ff input:focus,
+.ff textarea:focus,
+.ff select:focus {
+  border-color: var(--cyan);
+}
+
+.ff select option {
+  background: var(--panel);
+}
+
+.contact-info a {
+  color: var(--cyan);
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.contact-info a:hover {
+  opacity: 0.8;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+footer a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: var(--cyan);
+}
+
+.footer-brand {
+  margin-bottom: 6px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 32px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .agrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bucket-grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 0 20px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(5,8,15,0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-links.open {
+    transform: translateX(0);
+  }
+
+  .nav-links a {
+    font-size: 16px;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .hero {
+    padding: 120px 20px 60px;
+    min-height: 100svh;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 10vw, 64px);
+  }
+
+  .hero-video-wrap video {
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-video-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(5,8,15,0.95) 0%,
+      rgba(5,8,15,0.7) 40%,
+      rgba(5,8,15,0.85) 100%
+    );
+  }
+
+  .sec {
+    padding: 60px 20px;
+  }
+
+  .pillars,
+  .bucket-grid-2,
+  .bucket-grid-3,
+  .founders,
+  .proof-grid,
+  .cgrid,
+  .ainya-features {
+    grid-template-columns: 1fr;
+  }
+
+  .agrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .flavor-split {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-bar {
+    padding: 32px 20px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .tier-nav {
+    top: 64px;
+    padding: 12px 0;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .agrid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-acts {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-acts .btn,
+  .hero-acts .btn-a,
+  .hero-acts .btn-g {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-tags {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .wform {
+    flex-direction: column;
+  }
+
+  .wi {
+    border-right: 1px solid var(--border);
+    border-bottom: none;
+  }
+
+  .wb {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════ -->
+<nav id="navbar">
+  <a href="#home" class="logo"><b>digital bullet</b><span>&nbsp;studios</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#assets">Assets</a></li>
+    <li><a href="#ainya">Ainya</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-video-wrap">
+    <video autoplay muted loop playsinline poster="" id="heroVideo">
+      <source src="digitalbulletpromo.mp4" type="video/mp4">
+    </video>
+    <div class="hero-video-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Digital Bullet</p>
+    <h1>We make<br><em>sci-fi</em><br>real.</h1>
+    <p class="hero-sub">AI infrastructure. Intelligent systems. Assets built for the next generation of digital environments. We don't prototype futures — we ship them.</p>
+    <div class="hero-acts">
+      <a href="#services" class="btn">Services Offered</a>
+      <a href="#assets" class="btn-g">Browse Assets</a>
+      <a href="#ainya" class="btn-a">Explore Ainya</a>
+    </div>
+    <div class="hero-tags">
+      <span class="hero-tag"><span>→</span>AI Strategy &amp; Delivery</span>
+      <span class="hero-tag"><span>→</span>Systems Architecture</span>
+      <span class="hero-tag"><span>→</span>3D Asset Marketplace</span>
+      <span class="hero-tag"><span>→</span>Ainya — Coming Soon</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WHAT WE DO
+     ═══════════════════════════════════════════ -->
+<section class="sec reveal" id="what-we-do">
+  <div class="lbl">What We Do</div>
+  <div class="aline"></div>
+  <h2>Three ways we<br>operate.</h2>
+  <p style="max-width:560px;margin-top:12px">We're a small team that does precise things exceptionally well. No bloated retainers. No hand-wavy decks. We build infrastructure, sell assets, and deploy intelligence — sometimes all three at once.</p>
+  <div class="pillars">
+    <div class="pillar" data-n="01">
+      <span class="ptag">Consulting &amp; Delivery</span>
+      <h3>We get in and build the thing.</h3>
+      <p>AI strategy, systems architecture, design, and team enablement. From scoping to shipping — with or without your existing team.</p>
+      <a href="#services" class="pillar-link" style="color:var(--cyan)">View Services →</a>
+    </div>
+    <div class="pillar" data-n="02">
+      <span class="ptag">Asset Marketplace</span>
+      <h3>Assets built for production environments.</h3>
+      <p>3D assets, Unity packs, and digital components — the same quality we use internally, available for your project.</p>
+      <a href="#assets" class="pillar-link" style="color:var(--teal)">Browse Assets →</a>
+    </div>
+    <div class="pillar" data-n="03">
+      <span class="ptag" style="color:var(--violet)">Ainya — Coming Soon</span>
+      <h3>Something's coming.<br>It's not a chatbot.</h3>
+      <p>A holographic AI system we've been building in-house. Waitlist open now.</p>
+      <a href="#ainya" class="pillar-link" style="color:var(--violet)">Get Early Access →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SERVICES
+     ═══════════════════════════════════════════ -->
+<section class="sec" id="services">
+  <div class="lbl reveal">Consulting / Services</div>
+  <div class="aline reveal"></div>
+  <h2 class="reveal">We work the way<br>your problem requires.</h2>
+  <p class="reveal" style="max-width:620px;margin-top:12px">Some clients need a team to build infrastructure from the ground up. Some need a senior engineer embedded for six months. Some just need someone who actually knows what they're talking about, available when a question comes up. We do all of it.</p>
+
+  <!-- Tier Nav Pills -->
+  <div class="tier-nav reveal">
+    <span class="tier-pill entry">Entry — Start here</span>
+    <span class="tier-pill core">Core — Defined scope</span>
+    <span class="tier-pill strat">Strategic — Full delivery</span>
+  </div>
+
+  <!-- TIER 1: ENTRY -->
+  <div class="tier-block reveal" style="margin-top:56px">
+    <div class="tier-label-row">
+      <span class="tier-pill entry">Entry</span>
+      <span class="tier-desc">Low commitment. Fast to start. No large scope required.</span>
+    </div>
+    <div class="tier-rule entry"></div>
+
+    <div class="bucket-grid-2">
+      <!-- E1: Expert Hours -->
+      <div class="bucket entry">
+        <span class="bnum">Entry 01</span>
+        <div class="bname">Expert Hours</div>
+        <p class="bpitch">You don't need a project. You need access to someone who's seen it before and can tell you in thirty minutes what would take your team three weeks to figure out. Buy a block of hours. Use them as needed.</p>
+        <div class="flavor-split">
+          <div class="flavor">
+            <span class="flavor-who tech">Technical Track — Joe</span>
+            <p>Architecture questions. Infrastructure decisions. AI readiness. Vendor evaluation. The "should we build or buy" call you keep pushing back.</p>
+          </div>
+          <div class="flavor">
+            <span class="flavor-who strat">Strategy Track — Elizabeth</span>
+            <p>Org readiness. AI adoption planning. Change management sense-checking. Helping leadership understand what they're actually buying into.</p>
+          </div>
+        </div>
+        <ul class="blist" style="margin-top:20px">
+          <li>Minimum block: flexible — priced per block, not per hour</li>
+          <li>Async or live — your preference</li>
+          <li>No retainer, no ongoing commitment required</li>
+          <li>Most clients use 2–4 blocks before moving to a Core engagement</li>
+        </ul>
+        <a href="#contact" class="bcta">Get started →</a>
+      </div>
+
+      <!-- E2: Break/Fix -->
+      <div class="bucket entry">
+        <span class="bnum">Entry 02</span>
+        <div class="bname">Break/Fix &amp; Troubleshooting</div>
+        <p class="bpitch">Something's broken. Or something's slow. Or something is technically working but you know it shouldn't be running like that. You need it fixed — not a six-month engagement to explain why it broke.</p>
+        <ul class="blist">
+          <li>Cloud infrastructure issues (AWS, Azure, GCP)</li>
+          <li>Performance degradation and bottleneck diagnosis</li>
+          <li>Pipeline failures and integration problems</li>
+          <li>AI/ML system misbehaviour — inference errors, model drift, latency spikes</li>
+          <li>Legacy system instability and emergency stabilisation</li>
+        </ul>
+        <a href="#contact" class="bcta">Describe the problem →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIER 2: CORE -->
+  <div class="tier-block reveal">
+    <div class="tier-label-row">
+      <span class="tier-pill core">Core</span>
+      <span class="tier-desc">Defined scope. Hands-on execution. Clear deliverable.</span>
+    </div>
+    <div class="tier-rule core"></div>
+
+    <div class="bucket-grid-3">
+      <!-- C1 -->
+      <div class="bucket core">
+        <span class="bnum">Core 01</span>
+        <div class="bname">Cloud Infrastructure &amp; Migration</div>
+        <p class="bpitch">You need cloud infrastructure that works — not an AI strategy, not a transformation programme. Just solid, well-architected systems built by someone who's done it at scale.</p>
+        <ul class="blist">
+          <li>Cloud migration (on-prem to AWS, Azure, or GCP)</li>
+          <li>Infrastructure design and implementation</li>
+          <li>Cost optimisation and resource right-sizing</li>
+          <li>Multi-region, high-availability architecture</li>
+          <li>DevOps pipelines, containerisation, IaC</li>
+          <li>Handoff with documentation — no dependency created</li>
+        </ul>
+        <a href="#contact" class="bcta">Start a conversation →</a>
+      </div>
+
+      <!-- C2 -->
+      <div class="bucket core">
+        <span class="bnum">Core 02</span>
+        <div class="bname">Senior Engineer Embedded</div>
+        <p class="bpitch">You have a team. You have a direction. What you're missing is a senior technical hand who can slot in, get up to speed fast, and execute without needing to be managed.</p>
+        <ul class="blist">
+          <li>DBS engineer works within your existing team structure</li>
+          <li>You set the priorities — we deliver against them</li>
+          <li>Full-stack, systems, cloud, or AI/ML depending on need</li>
+          <li>Available for fixed-term or rolling engagements</li>
+          <li>Minimum commitment period applies</li>
+        </ul>
+        <a href="#contact" class="bcta">Start a conversation →</a>
+      </div>
+
+      <!-- C3 -->
+      <div class="bucket core">
+        <span class="bnum">Core 03</span>
+        <div class="bname">AI Strategy &amp; Enablement</div>
+        <p class="bpitch">You have AI capability — or you're about to. What you need is someone who can translate it for your organization, train your people, and make adoption stick.</p>
+        <ul class="blist">
+          <li>AI adoption programme design</li>
+          <li>Change management and stakeholder alignment</li>
+          <li>Technical translation for non-technical leaders</li>
+          <li>Training frameworks and team enablement</li>
+          <li>Organisational readiness assessment</li>
+        </ul>
+        <a href="#contact" class="bcta">Start a conversation →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIER 3: STRATEGIC -->
+  <div class="tier-block reveal">
+    <div class="tier-label-row">
+      <span class="tier-pill strat">Strategic</span>
+      <span class="tier-desc">DBS-led. Full accountability. Minimum engagement period applies.</span>
+    </div>
+    <div class="tier-rule strat"></div>
+
+    <div class="bucket-grid-3">
+      <!-- S1 -->
+      <div class="bucket strat">
+        <span class="bnum">Strategic 01</span>
+        <div class="bname">Technical Architecture &amp; Build</div>
+        <p class="bpitch">You need someone who can architect your AI infrastructure, build it, and hand it off properly documented. No strategy theatre — just systems that work at scale.</p>
+        <ul class="blist">
+          <li>AI system design and implementation</li>
+          <li>LLM orchestration and pipeline architecture</li>
+          <li>Cloud infrastructure built for production</li>
+          <li>MLOps, DevOps, and production hardening</li>
+          <li>Embedded with your team or fully independent delivery</li>
+        </ul>
+        <a href="#contact" class="bcta">Start a conversation →</a>
+      </div>
+
+      <!-- S2 -->
+      <div class="bucket strat">
+        <span class="bnum">Strategic 02</span>
+        <div class="bname">Build · Design · Adopt</div>
+        <p class="bpitch">You need the whole picture — technical build, design, and adoption running in parallel, not sequentially. The full team, all three tracks, from start to finish.</p>
+        <ul class="blist">
+          <li>End-to-end AI strategy and delivery</li>
+          <li>Simultaneous technical build + change management</li>
+          <li>Systems architecture aligned to organisational reality</li>
+          <li>Leadership coaching alongside engineering delivery</li>
+          <li>Minimum engagement period applies</li>
+        </ul>
+        <a href="#contact" class="bcta">Start a conversation →</a>
+      </div>
+
+      <!-- S3 -->
+      <div class="bucket strat">
+        <span class="bnum">Strategic 03</span>
+        <div class="bname">Scoped Build with Extended Team</div>
+        <p class="bpitch">You have a specific thing to build. We scope it, staff it, and lead it — pulling from our network of specialists to deliver exactly what the project requires.</p>
+        <ul class="blist">
+          <li>Full project scoping and delivery management</li>
+          <li>Specialist team assembly for the specific build</li>
+          <li>DBS-led with full accountability</li>
+          <li>Ideal for: XR/AR builds, AI product development, complex integrations</li>
+          <li>Fixed-scope or phased delivery available</li>
+        </ul>
+        <a href="#contact" class="bcta">Start a conversation →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROOF POINTS -->
+  <hr>
+  <div class="reveal">
+    <div class="lbl">Proof</div>
+    <h3 style="margin-bottom:32px">What we've actually built.</h3>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <h4>Healthcare AI Platform</h4>
+        <p style="font-size:13px">Co-architected Continuo — a vendor-agnostic AI orchestration platform for regulated clinical environments. Zero data persistence. HIPAA-aligned.</p>
+      </div>
+      <div class="proof-card">
+        <h4>1.3M Concurrent Players</h4>
+        <p style="font-size:13px">Designed and operated global MMO infrastructure at Amazon Games. $1.8M annual savings through automated resource optimisation.</p>
+      </div>
+      <div class="proof-card">
+        <h4>Holographic AI System</h4>
+        <p style="font-size:13px">Custom hardware, real-time rendering, and conversational AI — built from scratch in-house. Commercial demo in progress.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA BAR -->
+  <div class="cta-bar reveal">
+    <div>
+      <p style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--white);margin-bottom:6px">Not sure which tier fits?</p>
+      <p style="font-size:13px;max-width:480px">Tell us what you're working on. We'll tell you where it sits and whether we're the right people for it — honestly, even if the answer is "not us."</p>
+    </div>
+    <a href="#contact" class="btn">Talk to us →</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ASSETS MARKETPLACE
+     ═══════════════════════════════════════════ -->
+<section id="assets">
+  <div class="sec">
+    <div class="lbl reveal" style="border-color:var(--teal);color:var(--teal)">Assets</div>
+    <div class="aline reveal" style="background:var(--teal)"></div>
+    <h2 class="reveal">Assets we build<br>for ourselves.<br>Now available.</h2>
+    <p class="reveal" style="max-width:560px;margin-top:16px">These aren't catalogue assets. Every pack in the DBS marketplace was built for our own projects — the same quality standards we apply when we're the client. Available individually or in packs.</p>
+  </div>
+
+  <div class="sec reveal" style="padding-top:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+      <p style="font-size:12px;color:var(--muted)">Showing sample assets — full marketplace launching soon</p>
+      <div class="asset-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="3d">3D Packs</button>
+        <button class="filter-btn" data-filter="unity">Unity</button>
+        <button class="filter-btn" data-filter="xr">AI/XR</button>
+      </div>
+    </div>
+
+    <div class="agrid">
+      <div class="acard" data-category="3d unity">
+        <div class="aph">△</div>
+        <span class="atag">3D Pack · Unity</span>
+        <div class="aname">Sample Asset 01</div>
+        <div class="acs">Coming Soon</div>
+      </div>
+      <div class="acard" data-category="xr">
+        <div class="aph">◇</div>
+        <span class="atag">Environment · XR</span>
+        <div class="aname">Sample Asset 02</div>
+        <div class="acs">Coming Soon</div>
+      </div>
+      <div class="acard" data-category="unity">
+        <div class="aph">○</div>
+        <span class="atag">Character · Unity</span>
+        <div class="aname">Sample Asset 03</div>
+        <div class="acs">Coming Soon</div>
+      </div>
+      <div class="acard" data-category="3d">
+        <div class="aph">□</div>
+        <span class="atag">Props Pack · 3D</span>
+        <div class="aname">Sample Asset 04</div>
+        <div class="acs">Coming Soon</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:48px;background:var(--off);border-top:1px solid var(--border);margin-top:1px">
+      <p style="color:var(--muted);font-size:13px;margin-bottom:20px">Marketplace launching with packs and individual assets. Get notified.</p>
+      <form class="wform" id="assetForm" onsubmit="handleWaitlist(event, 'assets')">
+        <input class="wi" type="email" placeholder="your@email.com" required>
+        <button type="submit" class="wb teal">Notify Me</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     AINYA
+     ═══════════════════════════════════════════ -->
+<section class="ainya-section" id="ainya">
+  <div class="sec">
+    <div class="ainya-h reveal">
+      <p style="font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--violet);margin-bottom:24px;position:relative">Project Ainya</p>
+
+      <div class="ainya-logo-wrap">
+        <!-- Replace with Ainya_Logo.png when available -->
+        <span class="ainya-logo-placeholder">Ainya</span>
+      </div>
+
+      <h2 class="ah2">Most AI companions<br>are designed like products.<br><span>Ainya is designed like a presence.</span></h2>
+      <p class="asub">Every other system ships with an identity baked in — a name, a voice, an aesthetic someone else chose. Ainya is a world. The companions that inhabit it are yours to define, discover, or build from scratch.</p>
+
+      <div style="max-width:560px;margin:32px auto;text-align:left">
+        <div style="border-left:1px solid rgba(167,139,250,0.3);padding-left:24px;display:flex;flex-direction:column;gap:14px">
+          <p style="font-size:13px;color:var(--light);font-weight:300;line-height:1.6">No closed boxes. No forced upgrades. No single identity shipped in a box and called finished.</p>
+          <p style="font-size:13px;color:var(--light);font-weight:300;line-height:1.6">Runs on hardware you already own. The holographic display is optional — and if you want to build your own, the files are free.</p>
+          <p style="font-size:13px;color:var(--white);font-weight:400;line-height:1.6;font-family:'Instrument Serif',serif;font-style:italic">Ainya isn't a character you buy. It's the gateway to the companions you create.</p>
+        </div>
+      </div>
+
+      <form class="wform" id="ainyaForm" onsubmit="handleWaitlist(event, 'ainya')">
+        <input class="wi" type="email" placeholder="your@email.com" required>
+        <button type="submit" class="wb">Be First to Know</button>
+      </form>
+      <p style="font-size:11px;color:var(--muted);margin-top:16px;position:relative">No spam. One email when we're ready to show you.</p>
+    </div>
+
+    <div class="ainya-features">
+      <div class="ainya-feature">
+        <h4 style="color:var(--violet)">Runs on What You Have</h4>
+        <p style="font-size:13px">Any spare mobile hardware. The holographic display is an optional add-on — sold here, or print your own. Files are free.</p>
+      </div>
+      <div class="ainya-feature">
+        <h4 style="color:var(--violet)">Your Companions, Your Way</h4>
+        <p style="font-size:13px">Customizable personalities, voices, and aesthetics. A creator marketplace for those who want to build, share, or discover something new.</p>
+      </div>
+      <div class="ainya-feature">
+        <h4 style="color:var(--violet)">Commercial Demo</h4>
+        <p style="font-size:13px">In progress. Investor and early partner presentations by invitation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT
+     ═══════════════════════════════════════════ -->
+<section id="about">
+  <div class="sec">
+    <div class="lbl reveal">About</div>
+    <div class="aline reveal"></div>
+    <h2 class="reveal">Built at the<br>intersection of systems<br>and humans.</h2>
+    <p class="reveal" style="max-width:600px;margin-top:16px">Digital Bullet exists because the gap between what AI can do and what organizations actually adopt is enormous — and expensive. We build the infrastructure and we build the readiness. Sometimes that's the same project.</p>
+  </div>
+
+  <div class="sec" style="padding-top:0">
+    <div class="founders reveal">
+      <div class="founder">
+        <span class="frole">Co-Founder &amp; CTO</span>
+        <div class="fname">Joe Ronie</div>
+        <p style="font-size:14px;margin-bottom:20px">25+ years building infrastructure that survives contact with reality — from enterprise cloud systems to, more recently, the AI pipelines running on top of them. Credits include Lost Ark, one of the largest MMO launches in history, where his systems held at 1.3M concurrent players. Most recently: HIPAA-compliant clinical AI orchestration for a healthcare platform where failure isn't an option.</p>
+        <p style="font-size:14px">When he's not on a client engagement, he's in the lab. Current projects include a 6-machine distributed GPU cluster for local LLM orchestration and Ainya, a holographic AI system built from custom hardware up.</p>
+        <hr>
+        <p style="font-size:12px;color:var(--muted)">AWS · Azure · GCP · Python · LLM Orchestration · MLOps · XR Systems · Lost Ark (credited)</p>
+      </div>
+      <div class="founder">
+        <span class="frole">Co-Founder &amp; COO</span>
+        <div class="fname">Elizabeth Ronie</div>
+        <p style="font-size:14px;margin-bottom:20px">25+ years integrating emerging technology into industries that can't afford to get it wrong — energy, real estate, non-profit, manufacturing, education, SaaS, clinical AI. The compliance requirements change. The resistance to change doesn't. Neither does the work: figure out what the technology actually does, figure out what the humans actually need, and build the bridge between them in a language both sides trust.</p>
+        <p style="font-size:14px">At DBS, that's the COO function. It's also what she delivers for clients — human-centered technology integration that holds up after the consultants leave.</p>
+        <hr>
+        <p style="font-size:12px;color:var(--muted)">Human-Centered Tech Integration · AI Adoption · Change Management · Programme Design · Technical Translation · Regulated Industries · SaaS · Healthcare AI</p>
+      </div>
+      <div class="founder">
+        <span class="frole">UX/UI Designer &amp; Motion Specialist</span>
+        <div class="fname">Beau Whitman</div>
+        <p style="font-size:14px;margin-bottom:20px">10+ years working across design, athletics, and digital product development. Started in product and graphic design at Lehigh University, then spent a decade coaching at every level from NCAA track and field to global on-demand fitness platforms before bringing that same discipline to UX/UI.</p>
+        <p style="font-size:14px;margin-bottom:20px">Designs telehealth interfaces at VCare Companion. Built a digital curriculum platform that reached 10,000+ athletes. Codes his own portfolio in Angular. Thinks in systems, ships in Figma, and prototypes in code when the situation calls for it.</p>
+        <p style="font-size:14px">At DBS, that means design work grounded in real-world experience, motion that serves the product, and UI that respects the user's time.</p>
+        <hr>
+        <p style="font-size:12px;color:var(--muted)">Figma · Adobe CC · After Effects · Angular · Responsive UI · Motion Design · User Research · Accessibility</p>
+      </div>
+      <div class="founder">
+        <span class="frole">Partnerships &amp; Growth Lead</span>
+        <div class="fname">Justin Breaux</div>
+        <p style="font-size:14px;margin-bottom:20px">Justin has been closing deals at companies like Microsoft and T-Mobile for long enough that "no" functions more as a starting point than an answer. He has an almost supernatural ability to understand what a client actually needs — which is occasionally different from what they asked for — and to make the whole conversation feel easy regardless.</p>
+        <p style="font-size:14px">Originally from the west bank of New Orleans, which explains both the warmth and the persistence.</p>
+        <hr>
+        <p style="font-size:12px;color:var(--muted)">Business Development · Enterprise Sales · Client Strategy · Partnership Management · Microsoft · T-Mobile</p>
+      </div>
+      <div class="founder">
+        <span class="frole">Resident Critic</span>
+        <div class="fname">Baden Ronie</div>
+        <p style="font-size:14px;margin-bottom:20px">Baden has been writing about games, tech, and the industry around them for over a decade at Wolf's Gaming Blog — long enough that he was doing independent games media before "content creator" was a job title. His work is direct, opinionated, and occasionally brutal, which makes him unusually good at cutting through noise and saying what something actually is.</p>
+        <p style="font-size:14px">At DBS, he keeps the voice consistent across channels and makes sure what we publish sounds like actual humans wrote it.</p>
+        <hr>
+        <p style="font-size:12px;color:var(--muted)">Editorial · Brand Voice · Games &amp; Tech Media · Content Strategy · Independent Publishing</p>
+      </div>
+    </div>
+
+    <div class="boilerplate reveal">
+      <div class="cb">
+        <blockquote>Digital Bullet Studios Ltd. · Registered in Scotland · Company No. SC881134 · Registered Office: Keabog Granary Drumlithie, Stonehaven AB39 3XA. AI strategy and delivery. Asset marketplace. Hardware AI systems.</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+     ═══════════════════════════════════════════ -->
+<section id="contact">
+  <div class="sec">
+    <div class="lbl reveal">Contact</div>
+    <div class="aline reveal"></div>
+    <h2 class="reveal">Let's figure out<br>what you actually need.</h2>
+    <div class="cgrid">
+      <div class="reveal">
+        <p style="margin-bottom:28px;font-size:14px">No lengthy intake forms. Tell us what you're working on and which bucket sounds closest — we'll take it from there.</p>
+        <form id="contactForm" onsubmit="handleContact(event)">
+          <div class="ff">
+            <label>Your Name</label>
+            <input type="text" placeholder="First Last" required>
+          </div>
+          <div class="ff">
+            <label>Email</label>
+            <input type="email" placeholder="you@company.com" required>
+          </div>
+          <div class="ff">
+            <label>I'm interested in...</label>
+            <select required>
+              <option value="">What are you working on?</option>
+              <optgroup label="— Entry —">
+                <option>Expert Hours — Technical Advisory</option>
+                <option>Expert Hours — Strategy &amp; Adoption Advisory</option>
+                <option>Break/Fix &amp; Troubleshooting</option>
+              </optgroup>
+              <optgroup label="— Core —">
+                <option>Cloud Infrastructure &amp; Migration</option>
+                <option>Senior Engineer Embedded</option>
+                <option>AI Strategy &amp; Enablement</option>
+              </optgroup>
+              <optgroup label="— Strategic —">
+                <option>Technical Architecture &amp; Build</option>
+                <option>Build · Design · Adopt</option>
+                <option>Scoped Build with Extended Team</option>
+              </optgroup>
+              <optgroup label="— Other —">
+                <option>Assets Marketplace</option>
+                <option>Ainya — Early Access / Investor</option>
+                <option>Something else</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="ff">
+            <label>Tell us what you're working on</label>
+            <textarea rows="4" placeholder="A sentence or two is fine. We'll ask the right questions." required></textarea>
+          </div>
+          <button type="submit" class="btn" style="width:100%;text-align:center;margin-top:8px">Send It</button>
+        </form>
+      </div>
+      <div class="contact-info reveal">
+        <h4 style="margin-bottom:20px">Other ways to reach us</h4>
+        <p style="font-size:13px;margin-bottom:8px">General: <a href="mailto:hello@digitalbullet.net" style="color:var(--cyan)">hello@digitalbullet.net</a></p>
+        <p style="font-size:13px;margin-bottom:32px">Based in Aberdeenshire, Scotland. Operating globally.</p>
+        <hr>
+        <h4 style="margin-bottom:16px">For investor enquiries</h4>
+        <p style="font-size:13px;margin-bottom:16px">If you're interested in Ainya or DBS as an investment, use the contact form and select "Ainya — Early Access / Investor." We'll route you accordingly.</p>
+        <hr>
+        <h4 style="margin-bottom:16px">Response time</h4>
+        <p style="font-size:13px">We're a small team. We read every message. You'll hear back within 2 business days — usually faster.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════ -->
+<footer>
+  <div>
+    <div class="footer-brand">
+      <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:var(--cyan)">digital bullet</span>
+      <span style="font-family:'Syne',sans-serif;font-weight:400;font-size:16px;color:var(--muted)">&nbsp;studios</span>
+    </div>
+    <span>© 2026 Digital Bullet Studios Ltd. · Registered in Scotland · Company No. SC881134</span><br>
+    <span>Registered Office: Keabog Granary Drumlithie, Stonehaven AB39 3XA</span><br>
+    <a href="mailto:hello@digitalbullet.net" style="color:var(--cyan)">hello@digitalbullet.net</a>
+  </div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#assets">Assets</a>
+    <a href="#ainya">Ainya</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════════ -->
+<script>
+// ─── Mobile Menu ───
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  menuToggle.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+
+// Close menu on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    menuToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
+});
+
+// ─── Navbar scroll effect ───
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+// ─── Active nav link on scroll ───
+const sections = document.querySelectorAll('section[id], .hero');
+const navAnchors = document.querySelectorAll('.nav-links a');
+
+function updateActiveNav() {
+  const scrollPos = window.scrollY + 120;
+
+  sections.forEach(section => {
+    const top = section.offsetTop;
+    const height = section.offsetHeight;
+    const id = section.getAttribute('id');
+
+    if (scrollPos >= top && scrollPos < top + height && id) {
+      navAnchors.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + id) {
+          a.classList.add('active');
+        }
+      });
+    }
+  });
+}
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+// ─── Scroll reveal ───
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+});
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// ─── Asset filter ───
+const filterBtns = document.querySelectorAll('.filter-btn');
+const assetCards = document.querySelectorAll('.acard');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const filter = btn.dataset.filter;
+
+    assetCards.forEach(card => {
+      if (filter === 'all' || card.dataset.category.includes(filter)) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ─── Form handlers ───
+function handleWaitlist(e, type) {
+  e.preventDefault();
+  const form = e.target;
+  const input = form.querySelector('input[type="email"]');
+  const btn = form.querySelector('button');
+  const originalText = btn.textContent;
+
+  btn.textContent = 'Added ✓';
+  btn.style.opacity = '0.7';
+  input.value = '';
+
+  setTimeout(() => {
+    btn.textContent = originalText;
+    btn.style.opacity = '1';
+  }, 3000);
+}
+
+function handleContact(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type="submit"]');
+  const originalText = btn.textContent;
+
+  btn.textContent = 'Sent ✓';
+  btn.style.opacity = '0.7';
+
+  setTimeout(() => {
+    btn.textContent = originalText;
+    btn.style.opacity = '1';
+    form.reset();
+  }, 3000);
+}
+
+// ─── Smooth scroll for tier pills ───
+document.querySelectorAll('.tier-nav .tier-pill').forEach((pill, i) => {
+  pill.addEventListener('click', () => {
+    const tierBlocks = document.querySelectorAll('.tier-block');
+    if (tierBlocks[i]) {
+      tierBlocks[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
